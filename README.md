@@ -20,6 +20,10 @@ MySQL 8.0
 phpMyAdmin
 
 Docker & Docker Compose
+
+saya udah branch baru yaitu Feature/docker-setup
+
+temen saya juga udah ada branch nya yaitu Feature/database-config 
 ```bash
 
 docker compose up -d --build
