@@ -1,0 +1,50 @@
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"           # akses TripNusa di localhost:8080
+    volumes:
+      - .:/var/www/html     # folder lokal → container (biar edit langsung terlihat)
+    depends_on:
+      - mysql
+    environment:
+      - DB_HOST=mysql       # hostname = nama service
+      - DB_NAME=tripnusa    # sesuaikan nama database kamu
+      - DB_USER=root
+      - DB_PASSWORD=password
+    networks:
+      - tripnusa-net
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: tripnusa
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3307:3306"         # host 3307 → container 3306 (biar tidak bentrok Laragon)
+    networks:
+      - tripnusa-net
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8081:80"           # akses phpMyAdmin di localhost:8081
+    environment:
+      PMA_HOST: mysql
+      MYSQL_ROOT_PASSWORD: password
+    depends_on:
+      - mysql
+    networks:
+      - tripnusa-net
+
+volumes:
+  mysql_data:
+
+networks:
+  tripnusa-net:
+    driver: bridge
