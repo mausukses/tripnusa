@@ -6,6 +6,7 @@ CREATE TABLE users (
   google_id VARCHAR(100),
   nama VARCHAR(100),
   email VARCHAR(100) UNIQUE,
+  role VARCHAR(20) DEFAULT 'user',
   foto VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
