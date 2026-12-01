@@ -1,4 +1,4 @@
-<?php
+ metode_pembayaran,<?php
 require_once 'config/database.php';
 
 // 1. CEK METHOD (Harus di paling atas)
@@ -81,8 +81,8 @@ $status = 'pending';
 $userId = $_SESSION['user']['id'] ?? 0; // Ambil ID user yang login
 
 $stmt = $conn->prepare("INSERT INTO bookings 
-  (user_id, kode_booking, nama_pemesan, email, no_telp, rute, terminal_asal, terminal_tujuan, arm_bus, tanggal, jam_keberangkatan, kursi, jumlah_tiket, total_harga, status) 
-  VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+  (user_id, kode_booking, nama_pemesan, email, no_telp, rute, terminal_asal, terminal_tujuan, arm_bus, tanggal, jam_keberangkatan, kursi, jumlah_tiket, total_harga, metode_pembayaran, status) 
+  VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
 // Hapus baris bind_param yang pake huruf s dan i, ganti pake cara ajaib ini:
 $stmt->bind_param(str_repeat('s', count([$userId, $kode, $nama, $email, $telp, $rute, $terminal_asal, $terminal_tujuan, $arm, $tanggal, $jam_keberangkatan, $kursiString, $jumlah, $total, $status])), 
