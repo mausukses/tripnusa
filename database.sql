@@ -7,6 +7,7 @@ CREATE TABLE users (
   nama VARCHAR(100),
   email VARCHAR(100) UNIQUE,
   role VARCHAR(20) DEFAULT 'user',
+  usia INT,
   foto VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
