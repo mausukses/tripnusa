@@ -1,0 +1,31 @@
+name: Docker Image CI
+
+# Workflow ini jalan setiap kali ada push atau pull request ke branch main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Ambil kode dari repository
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # 2. Siapkan Docker Buildx (buat optimasi build)
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    # 3. Build image (tanpa di-push ke Docker Hub dulu, cuma buat ngetes)
+    - name: Build Docker Image
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        push: false # Set false dulu biar cuma ngetes build
+        tags: tripnusa-app:latest
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
