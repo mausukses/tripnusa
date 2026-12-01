@@ -1,4 +1,8 @@
-<?php include 'includes/header.php'; ?>
+<?php
+session_start();
+require_once 'config/database.php'; // Panggil koneksi database lu
+include 'includes/header.php';
+?>
 
 <section class="hero">
   <div class="slide slide1 active">

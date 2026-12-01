@@ -1,4 +1,5 @@
- metode_pembayaran,<?php
+<?php
+session_start();
 require_once 'config/database.php';
 
 // 1. CEK METHOD (Harus di paling atas)
@@ -16,8 +17,9 @@ $terminal_asal = $_POST['terminal_asal'];
 $terminal_tujuan = $_POST['terminal_tujuan'];
 $arm = $_POST['arm_bus'];
 $tanggal = $_POST['tanggal'];
-$jam_keberangkatan = $_POST['jam_keberangkatan'];
-$penumpangNama = $_POST['penumpang_nama'] ?? [];
+$jam_berangkat = $_POST['jam_berangkat'];
+$metode = $_POST['metode_pembayaran'] ?? 'Transfer Bank'; 
+$penumpangNama = $_POST['penumpang_nama'] ?? []; 
 $penumpangTelp = $_POST['penumpang_telp'] ?? [];
 
 if (empty($penumpangNama)) {
@@ -81,14 +83,14 @@ $status = 'pending';
 $userId = $_SESSION['user']['id'] ?? 0; // Ambil ID user yang login
 
 $stmt = $conn->prepare("INSERT INTO bookings 
-  (user_id, kode_booking, nama_pemesan, email, no_telp, rute, terminal_asal, terminal_tujuan, arm_bus, tanggal, jam_keberangkatan, kursi, jumlah_tiket, total_harga, metode_pembayaran, status) 
+  (user_id, kode_booking, nama_pemesan, email, no_telp, rute, terminal_asal, terminal_tujuan, arm_bus, tanggal, jam_berangkat, kursi, jumlah_tiket, total_harga, metode_pembayaran, status) 
   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
 // Hapus baris bind_param yang pake huruf s dan i, ganti pake cara ajaib ini:
-$stmt->bind_param(str_repeat('s', count([$userId, $kode, $nama, $email, $telp, $rute, $terminal_asal, $terminal_tujuan, $arm, $tanggal, $jam_keberangkatan, $kursiString, $jumlah, $total, $status])), 
+$stmt->bind_param(str_repeat('s', count([$userId, $kode, $nama, $email, $telp, $rute, $terminal_asal, $terminal_tujuan, $arm, $tanggal, $jam_berangkat, $kursiString, $jumlah, $total, $metode, $status])), 
   $userId, $kode, $nama, $email, $telp, 
   $rute, $terminal_asal, $terminal_tujuan, 
-  $arm, $tanggal, $jam_keberangkatan, $kursiString, $jumlah, $total, $status
+  $arm, $tanggal, $jam_berangkat, $kursiString, $jumlah, $total, $metode, $status
 );
 $stmt->execute();
 $bookingId = $conn->insert_id;
@@ -119,7 +121,7 @@ $_SESSION['booking'] = [
   'terminal_tujuan' => $terminal_tujuan,
   'arm' => $arm, 
   'tanggal' => $tanggal,
-  'jam' => $jam_keberangkatan,
+  'jam' => $jam_berangkat,
   'kursi' => $kursiString, 
   'jumlah' => $jumlah, 
   'total' => $total
@@ -127,4 +129,3 @@ $_SESSION['booking'] = [
 
 header("Location: payment.php");
 exit;
-?>

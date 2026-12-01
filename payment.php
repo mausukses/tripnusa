@@ -1,5 +1,5 @@
-<!-- TES BENER BRO -->
 <?php
+session_start(); // <--- TAMBAHIN INI
 require_once 'config/database.php';
 if (!isset($_SESSION['booking'])) {
   header("Location: booking.php");
