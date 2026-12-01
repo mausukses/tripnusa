@@ -1,6 +1,10 @@
 <?php
+session_start(); // <--- TAMBAHIN INI
 require_once 'config/database.php';
-
+if (!isset($_SESSION['user'])) {
+  header("Location: login.php");
+  exit;
+}
 if (!isset($_SESSION['user'])) {
   header("Location: login.php");
   exit;
@@ -164,7 +168,7 @@ $tglSelected = $_GET['tanggal'] ?? date('Y-m-d');
       </div>
       <div class="form-group">
         <label>⏰ Jam Keberangkatan</label>
-        <select name="jam_keberangkatan" required>
+        <select name="jam_berangkat" required>
           <option value="">-- Pilih Jam --</option>
           <option value="06:00:00">06:00 WIB (Pagi)</option>
           <option value="08:00:00">08:00 WIB (Pagi)</option>
@@ -247,10 +251,10 @@ $tglSelected = $_GET['tanggal'] ?? date('Y-m-d');
     const div = document.createElement('div');
     div.className = 'penumpang-item';
     div.innerHTML = `
-    <div class="grid-2">
-      <div class="form-group"><label>Nama Penumpang ${count}</label><input type="text" name="penumpang_nama[]" required></div>
-      <div class="form-group"><label>No. Telp</label><input type="tel" name="penumpang_telp[]" required></div>
-    </div>`;
+      <div class="grid-2">
+        <div class="form-group"><label>Nama Penumpang ${count}</label><input type="text" name="penumpang_nama[]" required></div>
+        <div class="form-group"><label>No. Telp</label><input type="tel" name="penumpang_telp[]" required></div>
+      </div>`;
     list.appendChild(div);
   }
   // ==========================================
@@ -284,14 +288,14 @@ $tglSelected = $_GET['tanggal'] ?? date('Y-m-d');
             const div = document.createElement('div');
             div.className = 'penumpang-item';
             div.innerHTML = `
-                        <div class="grid-2">
-                            <div class="form-group"><label>Nama Penumpang ${i + 1}</label>
-                                <input type="text" name="penumpang_nama[]" value="${p.nama || ''}" required>
-                            </div>
-                            <div class="form-group"><label>No. Telp</label>
-                                <input type="tel" name="penumpang_telp[]" value="${p.telp || ''}" required>
-                            </div>
-                        </div>`;
+                          <div class="grid-2">
+                              <div class="form-group"><label>Nama Penumpang ${i + 1}</label>
+                                  <input type="text" name="penumpang_nama[]" value="${p.nama || ''}" required>
+                              </div>
+                              <div class="form-group"><label>No. Telp</label>
+                                  <input type="tel" name="penumpang_telp[]" value="${p.telp || ''}" required>
+                              </div>
+                          </div>`;
             list.appendChild(div);
           });
         } else if (arr.length === 1) {

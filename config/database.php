@@ -7,7 +7,6 @@ $db   = "tripnusa";
 $conn = new mysqli($host, $user, $pass, $db);
 if ($conn->connect_error) die("Koneksi gagal: " . $conn->connect_error);
 
-session_start();
 
 function rupiah($angka) {
     return "Rp " . number_format($angka, 0, ',', '.');
@@ -77,4 +76,3 @@ function cekKursiTersedia($conn, $rute, $arm, $tanggal, $jumlah = 1) {
         'alternatif' => $alternatif
     ];
 }
-?>

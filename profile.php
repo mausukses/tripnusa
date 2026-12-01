@@ -1,4 +1,5 @@
 <?php
+session_start();
 include 'includes/header.php';
 if (!isset($_SESSION['user'])) {
   echo "<div class='container'><div class='card' style='text-align:center;'>

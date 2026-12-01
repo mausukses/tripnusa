@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once 'config/database.php';
 // Paksa login dulu
 if (!isset($_SESSION['user'])) {
