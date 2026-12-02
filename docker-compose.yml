@@ -1,16 +1,15 @@
-
 services:
   php:
-  image : ghcr.io/mausukses/tripnusa:latest
+    image: ghcr.io/mausukses/tripnusa:latest
     ports:
-      - "8082:80"           # akses TripNusa di localhost:8080
+      - "8082:80"
     volumes:
-      - .:/var/www/html     # folder lokal → container (biar edit langsung terlihat)
+      - .:/var/www/html
     depends_on:
       - mysql
     environment:
-      - DB_HOST=mysql       # hostname = nama service
-      - DB_NAME=tripnusa    # sesuaikan nama database kamu
+      - DB_HOST=mysql
+      - DB_NAME=tripnusa
       - DB_USER=root
       - DB_PASSWORD=password
     networks:
@@ -24,14 +23,14 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
     ports:
-      - "3307:3306"         # host 3307 → container 3306 (biar tidak bentrok Laragon)
+      - "3307:3306"
     networks:
       - tripnusa-net
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     ports:
-      - "8081:80"           # akses phpMyAdmin di localhost:8081
+      - "8081:80"
     environment:
       PMA_HOST: mysql
       MYSQL_ROOT_PASSWORD: password
