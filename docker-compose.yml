@@ -2,7 +2,7 @@ services:
   php:
     image: ghcr.io/mausukses/tripnusa:latest
     ports:
-      - "8082:80"
+      - "8090:80"
     volumes:
       - .:/var/www/html
     depends_on:
