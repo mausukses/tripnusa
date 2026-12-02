@@ -1,4 +1,4 @@
-name: Docker Image CI
+name: CI
 
 # Workflow ini jalan setiap kali ada push atau pull request ke branch main
 on:
