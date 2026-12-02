@@ -1,11 +1,9 @@
 
 services:
   php:
-    build:
-      context: .
-      dockerfile: Dockerfile
+  image : ghcr.io/mausukses/tripnusa:latest
     ports:
-      - "8080:80"           # akses TripNusa di localhost:8080
+      - "8082:80"           # akses TripNusa di localhost:8080
     volumes:
       - .:/var/www/html     # folder lokal → container (biar edit langsung terlihat)
     depends_on:
