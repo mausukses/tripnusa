@@ -1,11 +1,13 @@
 <?php
 session_start();
 require_once 'config/database.php';
-include 'includes/header.php';
+
 
 if (!isset($_SESSION['user'])) {
     header("Location: login.php"); exit;
 }
+
+include 'includes/header.php';
 
 $user = $_SESSION['user'];
 $role = $user['role']; // TAMBAHIN INI BIAR GAK ERROR
