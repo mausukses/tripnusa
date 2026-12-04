@@ -9,6 +9,7 @@ include 'includes/header.php';
     <div class="slide-content">
       <h1>Jelajahi Nusantara Bersama TRIPNUSA</h1>
       <p>Pesan tiket bus & paket Umroh dengan mudah, cepat, dan aman.</p>
+      <p>PESAN TIKET SEKARANG JANGAN SAMPAI TERLEWAT DISKONNYA</p>
       <a href="booking.php" class="btn-cta">Pesan Sekarang →</a>
     </div>
   </div>
